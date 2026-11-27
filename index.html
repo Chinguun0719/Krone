@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="KRONE — Student Community Board" />
+  <title>KRONE — Student Community Board</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="topline">
+    <span>STUDENT LIFE / COMMUNITY</span>
+    <span>東京・学生コミュニティ <span class="topline-dot">●</span> OPEN BOARD</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="KRONE Home">
+      <span class="brand-name">KRONE<span class="brand-mark">®</span></span>
+      <span class="brand-sub">STUDENT LIFE HUB</span>
+    </a>
+    <nav class="main-nav" aria-label="Categories">
+      <button class="nav-link active" data-category="all">すべて</button>
+      <button class="nav-link" data-category="study">学び</button>
+      <button class="nav-link" data-category="clubs">部活動</button>
+      <button class="nav-link" data-category="events">イベント</button>
+      <button class="nav-link" data-category="free">フリートーク</button>
+    </nav>
+    <button class="header-post-button" id="openPost">＋ 投稿する</button>
+    <button class="mobile-menu" id="mobileMenu" aria-label="カテゴリーを表示">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">A PLACE TO SHARE YOUR SCHOOL DAYS</p>
+        <h1>学校生活の「ちょっと知りたい」を、<br><em>ここで。</em></h1>
+        <p class="hero-copy">勉強のこと、部活のこと、放課後のこと。<br>気軽に話せる、学生のための小さなコミュニティ。</p>
+        <a class="hero-cta" href="#board">掲示板を見てみる <span>↓</span></a>
+      </div>
+      <div class="hero-index">01 / COMMUNITY<br>NOTES</div>
+      <div class="hero-caption">YOUR SCHOOL LIFE, IN ONE PLACE.</div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="strip-label">KRONE / ABOUT</div>
+      <p>学校の中だけじゃ見つからない、<strong>アイデアや仲間やヒント。</strong><br class="desktop-break"> それぞれの毎日を、少しだけ面白く。</p>
+      <div class="strip-number">EST. 2026</div>
+    </section>
+
+    <section class="board-section" id="board">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 — COMMUNITY BOARD</p>
+          <h2>Community notes<span class="heading-period">.</span></h2>
+        </div>
+        <p class="section-description">生徒たちのアイデア、質問、日々のメモ。</p>
+      </div>
+
+      <div class="board-tools">
+        <div class="filters" role="group" aria-label="Filter posts">
+          <button class="filter-chip selected" data-category="all">ALL NOTES <span id="allCount">00</span></button>
+          <button class="filter-chip" data-category="study">STUDY</button>
+          <button class="filter-chip" data-category="clubs">CLUBS</button>
+          <button class="filter-chip" data-category="events">EVENTS</button>
+          <button class="filter-chip" data-category="free">FREE TALK</button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="searchInput" placeholder="投稿を検索..." aria-label="投稿を検索" />
+        </label>
+      </div>
+
+      <div class="post-grid" id="postGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title">NOTHING HERE, YET.</p>
+        <p>検索条件を変えるか、最初の投稿を作ってみてください。</p>
+        <button class="text-button" id="emptyCreate">＋ 投稿を作る</button>
+      </div>
+      <div class="board-bottom">
+        <span id="shownCount">SHOWING 00 NOTES</span>
+        <button class="outline-button" id="bottomCreate">＋ 新しい投稿を作成</button>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto-mark">Y.</div>
+      <p class="eyebrow light">A NOTE TO EVERY STUDENT</p>
+      <h2>Small questions.<br>New connections.<br><em>Better school days.</em></h2>
+      <p>気軽なひとことから、思いがけない発見が生まれるかもしれない。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-name">KRONE<span class="brand-mark">®</span></span>
+      <span class="brand-sub">STUDENT LIFE HUB</span>
+    </div>
+    <div class="footer-links">
+      <a href="#home">HOME</a>
+      <a href="#board">COMMUNITY BOARD</a>
+      <a href="#board">ABOUT</a>
+    </div>
+    <div class="footer-note">A STUDENT COMMUNITY PROJECT<br>© 2026 KRONE — MADE FOR SCHOOL DAYS.</div>
+  </footer>
+
+  <dialog class="post-dialog" id="postDialog">
+    <form id="postForm" method="dialog">
+      <div class="dialog-top">
+        <p class="eyebrow">CREATE A COMMUNITY NOTE</p>
+        <button type="button" class="dialog-close" id="closeDialog" aria-label="閉じる">×</button>
+      </div>
+      <h2>新しい投稿をつくる<span>.</span></h2>
+      <label class="form-label">投稿者名 <input name="author" maxlength="24" placeholder="ニックネーム" required /></label>
+      <label class="form-label">カテゴリー
+        <select name="category" required>
+          <option value="study">STUDY / 学び</option>
+          <option value="clubs">CLUBS / 部活動</option>
+          <option value="events">EVENTS / イベント</option>
+          <option value="free">FREE TALK / フリートーク</option>
+        </select>
+      </label>
+      <label class="form-label">タイトル <input name="title" maxlength="70" placeholder="投稿のタイトル" required /></label>
+      <label class="form-label">内容 <textarea name="body" maxlength="500" rows="5" placeholder="みんなに伝えたいこと..." required></textarea></label>
+      <p class="form-hint">※投稿はこのブラウザ内に保存されます。個人情報は書かないでください。</p>
+      <button class="submit-post" type="submit">投稿を公開する →</button>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>

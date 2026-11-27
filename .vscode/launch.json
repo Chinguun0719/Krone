@@ -1,0 +1,11 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Open index.html",
+            "url": "file:///Users/chinguun/Documents/School/Sophomore/SK21/Assignment%201/Krone/index.html"
+        }
+    ]
+}
